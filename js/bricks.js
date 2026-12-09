@@ -4,7 +4,7 @@ class Bricks {
         this.bricks.w = cc.BRICK_WIDTH
         this.bricks.h = cc.BRICK_HEIGHT
         this.bricks.strokeWeight = 0
-        this.bricks.collider = 'none'
+        this.bricks.collider = 'static'
         this.createLevel(cc.level1)
     }
 
@@ -12,8 +12,8 @@ class Bricks {
         for (let row = 0; row < cc.ROWS; row++) {         // loop thru each row
             for (let col = 0; col < cc.COLS; col++) {     // loop thru each column
                 if (levelData[row][col] === 1) {          // if brick exists at this position
-                    const x = cc.GRID_X + col * cc.CELL_WIDTH + cc.BRICK_WIDTH/2    // calc brick x position
-                    const y = cc.GRID_Y + row * cc.CELL_HEIGHT + cc.BRICK_HEIGHT/2  // calc brick y position
+                    const x = cc.GRID_X + col * cc.CELL_WIDTH + cc.CELL_WIDTH/2    // calc brick x position
+                    const y = cc.GRID_Y + row * cc.CELL_HEIGHT + cc.CELL_HEIGHT/2  // calc brick y position
                     const brick = new this.bricks.Sprite(x, y)      // create new brick sprite
                     brick.color = cc.BRICK_COLORS[col]              // set color of brick based on column
                 }

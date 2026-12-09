@@ -6,7 +6,7 @@ const cc = {
     COLS : 16,   
     CELL_WIDTH  : 40,       // dimensions of each brick's grid cell
     CELL_HEIGHT : 36,
-    BRICK_WIDTH  : 40,      // visible dimensions of each brick
+    BRICK_WIDTH  : 36,      // visible dimensions of each brick
     BRICK_HEIGHT : 32,
     GRID_X : 0,             // Starting position of brick grid
     GRID_Y : 40,

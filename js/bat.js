@@ -5,23 +5,23 @@ class Bat {
         this.sprite.h = cc.BAT_HEIGHT
         this.sprite.color = cc.BAT_COLOR
         this.sprite.strokeWeight = 0
-        this.sprite.collider = 'none'
+        this.sprite.collider = 'kinematic'
 
         this.minX = cc.BAT_WIDTH / 2
         this.maxX = cc.CANVAS_WIDTH - cc.BAT_WIDTH / 2
     }
 
-    checkBounds = (batX) => {
-        return constrain(batX, this.minX, this.maxX)
+    checkBounds = (nextX) => {
+        return constrain(nextX, this.minX, this.maxX)
     }
 
     update = () => {
-        let batX = this.sprite.x
-        if (kb.pressing('left')) {
-            batX -= cc.BAT_SPEED
-        } else if (kb.pressing('right')) {
-            batX += cc.BAT_SPEED
-        }
-        this.sprite.x = this.checkBounds(batX)
+        // must use Boolean function to get 0 or 1 for key pressing
+        // otherwise p5play retuns # frames left or right is pressed
+        let desiredVel = (Boolean(kb.pressing('right')) - Boolean(kb.pressing('left'))) * cc.BAT_SPEED;
+
+        let nextX = this.sprite.x + desiredVel
+        nextX = this.checkBounds(nextX)
+        this.sprite.vel.x = nextX - this.sprite.x
     }
 }
