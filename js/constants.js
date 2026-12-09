@@ -17,7 +17,13 @@ const cc = {
     BAT_START_Y : 420,
     BAT_COLOR   : '#ffffff',
     BAT_SPEED   : 8,
-
+    // BALL CONSTANTS
+    BALL_WIDTH    : 8,
+    BALL_HEIGHT   : 8,
+    BALL_COLOR    : '#ffffff',
+    BALL_OFFSET_X : -8,
+    BALL_GAP      : 2,
+    
     debug         : false,
     frameRate     : 60,
 
