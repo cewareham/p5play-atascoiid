@@ -1,18 +1,21 @@
-let cc = {
+const cc = {
     CANVAS_WIDTH  : 640,    // canvas dimensions
     CANVAS_HEIGHT : 480,
-
+    // BRICK CONSTANTS
     ROWS : 8,               // number of brick positions in level
-    COLS : 16,
-    
+    COLS : 16,   
     CELL_WIDTH  : 40,       // dimensions of each brick's grid cell
     CELL_HEIGHT : 36,
-
     BRICK_WIDTH  : 40,      // visible dimensions of each brick
     BRICK_HEIGHT : 32,
-    
     GRID_X : 0,             // Starting position of brick grid
     GRID_Y : 40,
+    // BAT CONSTANTS
+    BAT_WIDTH   : 128,
+    BAT_HEIGHT  : 8,
+    BAT_START_X : 324,
+    BAT_START_Y : 420,
+    BAT_COLOR   : '#ffffff',
 
     debug         : false,
     frameRate     : 60,
