@@ -1,0 +1,44 @@
+LATEST VERSION HERE (in template):
+---------------------------------
+2025-11-08 -> p5play v3.34
+              p5.js  v1.11.4 April 16, 2025 (only one p5play supports)
+              q5.js  v3.5
+
+
+Although the p5play.js file says version 3.29, the Dl said version 3.30.1
+p5play.js -> v.3.29.2 -> https://github.com/quinton-ashley/p5play/releases/tag/3.29.2
+
+p5.js     -> v1.11.4 -> https://p5js.org/download/
+
+q5.js     -> v3.0.5  -> https://github.com/q5js/q5.js
+
+Use these links in your projects to always get the latest version of p5play:
+
+https://p5play.org/v3/planck.min.js
+https://p5play.org/v3/p5play.js
+
+-----------------------------------------
+
+p5.js -> v1.11.3 January 22, 2025 <== LATEST ==>
+
+----------------------------------
+2024-04-11 -> v.3.21.4
+
+https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/p5.js
+https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/addons/p5.sound.min.js
+
+2024-08-15 -> p5.js v.1.10.0 AND p5play.js v.3.22.12
+
+https://github.com/quinton-ashley/p5play/tree/3.23.0
+2024-10-23 -> p5play.js v.3.23.0
+
+https://github.com/quinton-ashley/p5play/releases/tag/3.24.5
+2024-11-10 -> p5play.js v.3.24.5
+
+https://github.com/quinton-ashley/p5play/tree/3.24.10
+2024-11-27 -> p5play.js v.3.24.10
+
+2025-03-23 -> p5play.js v.3.26.13
+
+2025-09-27 -> p5play.js v.3.35.5 <== LATEST ==>
+     "     -> q5.js v.3.3

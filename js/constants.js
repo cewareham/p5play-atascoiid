@@ -1,0 +1,65 @@
+let cc = {
+    CANVAS_WIDTH  : 640,    // canvas dimensions
+    CANVAS_HEIGHT : 480,
+
+    ROWS : 8,               // number of brick positions in level
+    COLS : 16,
+    
+    CELL_WIDTH  : 40,       // dimensions of each brick's grid cell
+    CELL_HEIGHT : 36,
+
+    BRICK_WIDTH  : 40,      // visible dimensions of each brick
+    BRICK_HEIGHT : 32,
+    
+    GRID_X : 0,             // Starting position of brick grid
+    GRID_Y : 40,
+
+    debug         : false,
+    frameRate     : 60,
+
+    sprites: {
+        //"mariowalk1" : { "path" : "assets/mario walk 1.png"},
+    },
+    spritesheets: {
+        //"test" : { "path" : "assets/test.png"},
+    },
+    fonts: {
+        //"freesandbold" :  { "path" : "assets/fonts/FreeSansBold.ttf"},
+    },
+    sounds : {
+        //"shootsound"     : { "path" : "assets/player/player_bullet/player_shoot.mp3"},
+    },
+
+// One color for each of the 16 columns.
+// These are temporary colors, not the exact Atari palette.
+
+    BRICK_COLORS : [
+        '#ff4040',
+        '#ff8020',
+        '#ffbc20',
+        '#dada20',
+        '#83cc25',
+        '#25bc45',
+        '#20b88a',
+        '#20bbcc',
+        '#20bbcc',
+        '#3088ff',
+        '#5055ee',
+        '#8844dd',
+        '#b144cc',
+        '#dd4499',
+        '#ee4477',
+        '#ee4455'
+    ],
+
+    level1 : [
+        [0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0],
+        [0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0],
+        [1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1],
+        [1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1],
+        [1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+    ],
+}

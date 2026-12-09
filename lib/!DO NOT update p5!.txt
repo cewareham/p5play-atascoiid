@@ -1,0 +1,2 @@
+DO NOT update p5.js or p5.min.js in this template file.
+p5 version here is v1.11.4 April 16, 2025 (only one p5play supports)
