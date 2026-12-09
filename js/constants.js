@@ -16,6 +16,7 @@ const cc = {
     BAT_START_X : 324,
     BAT_START_Y : 420,
     BAT_COLOR   : '#ffffff',
+    BAT_SPEED   : 8,
 
     debug         : false,
     frameRate     : 60,

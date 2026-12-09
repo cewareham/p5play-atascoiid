@@ -4,7 +4,9 @@ class Game {
         this.bat = new Bat()
     }
 
-    update() { }
+    update() {
+        this.bat.update()
+    }
 
     draw() {
         background('black');
