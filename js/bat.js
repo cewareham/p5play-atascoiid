@@ -18,7 +18,7 @@ class Bat {
     update = () => {
         // must use Boolean function to get 0 or 1 for key pressing
         // otherwise p5play retuns # frames left or right is pressed
-        let desiredVel = (Boolean(kb.pressing('right')) - Boolean(kb.pressing('left'))) * cc.BAT_SPEED;
+        let desiredVel = (Boolean(kb.pressing('right')) - Boolean(kb.pressing('left'))) * cc.BAT_SPEED
 
         let nextX = this.sprite.x + desiredVel
         nextX = this.checkBounds(nextX)

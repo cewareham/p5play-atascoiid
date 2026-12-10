@@ -10,7 +10,7 @@ const cc = {
     BRICK_HEIGHT : 32,
     GRID_X : 0,             // Starting position of brick grid
     GRID_Y : 40,
-    // BAT CONSTANTS
+    // PADDLE (BAT) CONSTANTS
     BAT_WIDTH   : 128,
     BAT_HEIGHT  : 8,
     BAT_START_X : 324,
@@ -23,6 +23,8 @@ const cc = {
     BALL_COLOR    : '#ffffff',
     BALL_OFFSET_X : -8,
     BALL_GAP      : 2,
+    BALL_SPEED_X : 4,
+    BALL_SPEED_Y : 4,
     
     debug         : false,
     frameRate     : 60,
