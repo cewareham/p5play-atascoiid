@@ -52,28 +52,32 @@ class Ball {
         let nextX = this.sprite.x + desiredVelX
         let desiredVelY = this.dirY * cc.BALL_SPEED_Y
         let nextY = this.sprite.y + desiredVelY
-        // checBounds(..) constrains & changes nextX and nextY
-        this.checkBounds(nextX, nextY)
+        const pos = this.checkBounds(nextX, nextY)
 
-        this.sprite.vel.x = nextX - this.sprite.x
-        this.sprite.vel.y = nextY - this.sprite.y
+        // If ball was reset exit immediately
+        if (!this.active) return
+
+        // otherwise assign allowed velocities
+        this.sprite.vel.x = pos.nextX - this.sprite.x
+        this.sprite.vel.y = pos.nextY - this.sprite.y
     }
 
     checkBounds(nextX, nextY) {
-        if (nextX < this.minX) {
+        if (nextX <= this.minX && this.dirX === -1) {
             nextX = this.minX
             this.dirX *= -1
-        } else if (nextX > this.maxX) {
+        } else if (nextX >= this.maxX && this.dirX === 1) {
             nextX = this.maxX
             this.dirX *= -1
         }
 
-        if (nextY < this.minY) {
+        if (nextY <= this.minY && this.dirY === -1) {
             nextY = this.minY
             this.dirY *= -1
-        } else if (nextY > this.maxY) {     // ball past bottom
+        } else if (nextY >= this.maxY && this.dirY === 1) {
             this.reset()
         }
+        return { nextX, nextY }
     }
 
     update = () => {
