@@ -43,14 +43,14 @@ class Ball {
         this.active = true
         this.dirX = 1
         this.dirY = -1
-        this.sprite.vel.x = this.dirX * cc.BALL_SPEED_X
-        this.sprite.vel.y = this.dirY * cc.BALL_SPEED_Y
+        this.move()
     }
 
     move() {
         let desiredVelX = this.dirX * cc.BALL_SPEED_X
         let nextX = this.sprite.x + desiredVelX
-        let desiredVelY = this.dirY * cc.BALL_SPEED_Y
+        // getVerticalSpeed(..) implements booster status
+        let desiredVelY = this.dirY * this.getVerticalSpeed()
         let nextY = this.sprite.y + desiredVelY
         const pos = this.checkBounds(nextX, nextY)
 
@@ -78,6 +78,16 @@ class Ball {
             this.reset()
         }
         return { nextX, nextY }
+    }
+
+    getVerticalSpeed() {
+        // booster activated with space key
+        const boosted = Boolean(kb.pressing('space'))
+
+        // select vertical speed multiplier.
+        const multiplier = boosted ? cc.BALL_BOOST_MULTIPLIER : 1
+        // return vertical speed with multiplier applied
+        return cc.BALL_SPEED_Y * multiplier
     }
 
     update = () => {

@@ -25,6 +25,8 @@ const cc = {
     BALL_GAP      : 2,
     BALL_SPEED_X : 4,
     BALL_SPEED_Y : 4,
+    // Vertical speed multiplier when booster is active.
+    BALL_BOOST_MULTIPLIER : 2,
     
     debug         : false,
     frameRate     : 60,
