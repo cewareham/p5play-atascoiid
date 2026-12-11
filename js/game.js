@@ -14,5 +14,13 @@ class Game {
 
     draw() {
         background('black');
+
+        // Divide each frame into smaller physics steps
+        // to improve overlap detection at boosted speeds.
+        const dt = 1 / (cc.FPS * cc.PHYSICS_SUBSTEPS)
+
+        for (let i = 0; i < cc.PHYSICS_SUBSTEPS; i++) {
+            world.physicsUpdate(dt)
+        }
     }
 }

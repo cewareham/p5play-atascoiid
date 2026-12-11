@@ -21,7 +21,7 @@ function preload() {
 
 function setup() {
   createCanvas(cc.CANVAS_WIDTH, cc.CANVAS_HEIGHT);
-  frameRate(cc.frameRate);
+  frameRate(cc.FPS);
   game = new Game();
 }
 

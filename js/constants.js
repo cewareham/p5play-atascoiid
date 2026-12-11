@@ -28,8 +28,9 @@ const cc = {
     // Vertical speed multiplier when booster is active.
     BALL_BOOST_MULTIPLIER : 2,
     
-    debug         : false,
-    frameRate     : 60,
+    debug            : false,
+    FPS              : 60,
+    PHYSICS_SUBSTEPS : 4,
 
     sprites: {
         //"mariowalk1" : { "path" : "assets/mario walk 1.png"},
