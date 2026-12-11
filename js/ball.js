@@ -31,6 +31,7 @@ class Ball {
     }
 
     reset() {
+        this.sprite.collider = 'none'
         this.active = false
         this.sprite.vel.x = 0
         this.sprite.vel.y = 0
@@ -40,26 +41,16 @@ class Ball {
     }
 
     launch() {
+        this.sprite.collider = 'dynamic'
+        this.sprite.rotationLock = true
+        this.sprite.friction = 0
+        this.sprite.drag = 0
+        this.sprite.bounciness = 0
+
         this.active = true
         this.dirX = 1
         this.dirY = -1
         this.move()
-    }
-
-    move() {
-        let desiredVelX = this.dirX * cc.BALL_SPEED_X
-        let nextX = this.sprite.x + desiredVelX
-        // getVerticalSpeed(..) implements booster status
-        let desiredVelY = this.dirY * this.getVerticalSpeed()
-        let nextY = this.sprite.y + desiredVelY
-        const pos = this.checkBounds(nextX, nextY)
-
-        // If ball was reset exit immediately
-        if (!this.active) return
-
-        // otherwise assign allowed velocities
-        this.sprite.vel.x = pos.nextX - this.sprite.x
-        this.sprite.vel.y = pos.nextY - this.sprite.y
     }
 
     checkBounds(nextX, nextY) {
@@ -78,6 +69,34 @@ class Ball {
             this.reset()
         }
         return { nextX, nextY }
+    }
+
+    checkBatCollision() {
+        this.sprite.overlaps(this.bat.sprite, () => {
+            if (this.dirY === 1) {
+                if (this.sprite.y <= this.bat.sprite.y) {
+                    this.dirY = -1
+                }
+            }
+        })
+    }
+
+    move() {
+        this.checkBatCollision()
+
+        let desiredVelX = this.dirX * cc.BALL_SPEED_X
+        let nextX = this.sprite.x + desiredVelX
+        // getVerticalSpeed(..) implements booster status
+        let desiredVelY = this.dirY * this.getVerticalSpeed()
+        let nextY = this.sprite.y + desiredVelY
+        const pos = this.checkBounds(nextX, nextY)
+
+        // If ball was reset exit immediately
+        if (!this.active) return
+
+        // otherwise assign allowed velocities
+        this.sprite.vel.x = pos.nextX - this.sprite.x
+        this.sprite.vel.y = pos.nextY - this.sprite.y
     }
 
     getVerticalSpeed() {
