@@ -4,7 +4,9 @@ class Ball {
 
         this.sprite = new Sprite()
         this.sprite.width = cc.BALL_WIDTH
+        this.halfWidth = cc.BALL_WIDTH / 2
         this.sprite.height = cc.BALL_HEIGHT
+        this.halfHeight = cc.BALL_HEIGHT / 2
         this.sprite.color = cc.BALL_COLOR
         this.sprite.strokeWeight = 0
         this.sprite.collider = 'none'
@@ -85,7 +87,7 @@ class Ball {
         this.prevX = this.sprite.x
         this.prevY = this.sprite.y
     }
-    
+
     move() {
         this.checkBatCollision()
 

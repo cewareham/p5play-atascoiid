@@ -2,7 +2,9 @@ class Bricks {
     constructor() {
         this.bricks = new Group()
         this.bricks.w = cc.BRICK_WIDTH
+        this.halfWidth = cc.BRICK_WIDTH / 2
         this.bricks.h = cc.BRICK_HEIGHT
+        this.halfHeight = cc.BRICK_HEIGHT / 2
         this.bricks.strokeWeight = 0
         this.bricks.collider = 'static'
         this.createLevel(cc.level1)
