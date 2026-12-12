@@ -25,12 +25,14 @@ const cc = {
     BALL_GAP      : 2,
     BALL_SPEED_X : 4,
     BALL_SPEED_Y : 4,
-    // Vertical speed multiplier when booster is active.
+    // Vertical speed multiplier when booster is active
     BALL_BOOST_MULTIPLIER : 2,
     
     debug            : false,
     FPS              : 60,
     PHYSICS_SUBSTEPS : 4,
+    // Enable precise collision detection, see game.js update() method
+    PRECISION_COLLISION : true,
 
     sprites: {
         //"mariowalk1" : { "path" : "assets/mario walk 1.png"},
@@ -45,8 +47,8 @@ const cc = {
         //"shootsound"     : { "path" : "assets/player/player_bullet/player_shoot.mp3"},
     },
 
-// One color for each of the 16 columns.
-// These are temporary colors, not the exact Atari palette.
+// One color for each of the 16 columns
+// These are temporary colors, not the exact Atari palette
 
     BRICK_COLORS : [
         '#ff4040',

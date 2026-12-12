@@ -81,6 +81,11 @@ class Ball {
         })
     }
 
+    savePreviousPosition() {
+        this.prevX = this.sprite.x
+        this.prevY = this.sprite.y
+    }
+    
     move() {
         this.checkBatCollision()
 

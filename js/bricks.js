@@ -6,6 +6,7 @@ class Bricks {
         this.bricks.strokeWeight = 0
         this.bricks.collider = 'static'
         this.createLevel(cc.level1)
+        console.log("# bricks created: " + this.bricks.length)
     }
 
     createLevel(levelData) {
