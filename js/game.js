@@ -27,26 +27,21 @@ class Game {
 
         let horizontalCollision = false
         let verticalCollision = false
-        let cornerCollision = false
         // determine type of collision based on previous ball position and movement direction
         // brick left collision && ball moving right OR brick right collision && ball moving left
         if ((prevRight <= brickLeft && deltaX > 0) || (prevLeft >= brickRight && deltaX < 0)) { horizontalCollision = true }
         // brick top collision && ball moving down OR brick bottom collision && ball moving up
         if ((prevBottom <= brickTop && deltaY > 0) || (prevTop >= brickBottom && deltaY < 0)) { verticalCollision = true }
-        if (horizontalCollision && verticalCollision) { cornerCollision = true }
 
-        if (cornerCollision) {
-            this.ball.dirX *= -1
-            this.ball.dirY *= -1
-        } else if (horizontalCollision) {
-            //this.ball.dirX *= -1
+        if (horizontalCollision) {
             this.ball.dirX = -Math.sign(deltaX)
             this.ball.sprite.vel.x = this.ball.dirX * cc.BALL_SPEED_X
-        } else if (verticalCollision) {
-            //this.ball.dirY *= -1
+        }
+        if (verticalCollision) {
             this.ball.dirY = -Math.sign(deltaY)
             this.ball.sprite.vel.y = this.ball.dirY * this.ball.getVerticalSpeed()
-        } else {
+        }        
+        if (!horizontalCollision && !verticalCollision) {
             console.log("Ambiguous collision detected")
         }
     }
