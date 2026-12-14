@@ -24,14 +24,44 @@ class Game {
         // calc ball movement direction
         const deltaX = this.ball.sprite.x - this.ball.prevX
         const deltaY = this.ball.sprite.y - this.ball.prevY
+        const movingRight = deltaX > 0
+        const movingLeft = deltaX < 0
+        const movingDown = deltaY > 0
+        const movingUp = deltaY < 0
+        // calc side of brick the ball is colliding with
+        const brickLeftCollision = prevRight <= brickLeft
+        const brickRightCollision = prevLeft >= brickRight
+        const brickTopCollision = prevBottom <= brickTop
+        const brickBottomCollision = prevTop >= brickBottom
 
         let horizontalCollision = false
         let verticalCollision = false
-        // determine type of collision based on previous ball position and movement direction
+
         // brick left collision && ball moving right OR brick right collision && ball moving left
-        if ((prevRight <= brickLeft && deltaX > 0) || (prevLeft >= brickRight && deltaX < 0)) { horizontalCollision = true }
+        if ((brickLeftCollision && movingRight) || (brickRightCollision && movingLeft)) { horizontalCollision = true }
         // brick top collision && ball moving down OR brick bottom collision && ball moving up
-        if ((prevBottom <= brickTop && deltaY > 0) || (prevTop >= brickBottom && deltaY < 0)) { verticalCollision = true }
+        if ((brickTopCollision && movingDown) || (brickBottomCollision && movingUp)) { verticalCollision = true }
+        
+        if (horizontalCollision && verticalCollision) {
+            let timeX = 0,
+                timeY = 0
+            if (movingRight) {
+                timeX = (brickLeft - prevRight) / deltaX           
+            } else if (movingLeft) {
+                timeX = (brickRight - prevLeft) / deltaX
+            }
+            if (movingDown) {
+                timeY = (brickTop - prevBottom) / deltaY
+            } else if (movingUp) {
+                timeY = (brickBottom - prevTop) / deltaY
+            }
+
+            if (timeX - timeY >= 0.00001) {
+                verticalCollision = false
+            } else if (timeY - timeX >= 0.00001) {
+                horizontalCollision = false
+            }
+        }
 
         if (horizontalCollision) {
             this.ball.dirX = -Math.sign(deltaX)
