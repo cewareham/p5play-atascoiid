@@ -10,7 +10,7 @@ class Game {
         })
     }
 
-    bounceOffBrick(brick) {
+    analyzeBrickCollision(brick) {
         // calc brick boundaries
         const brickLeft = brick.x - this.bricks.halfWidth
         const brickRight = brick.x + this.bricks.halfWidth
@@ -42,9 +42,11 @@ class Game {
         // brick top collision && ball moving down OR brick bottom collision && ball moving up
         if ((brickTopCollision && movingDown) || (brickBottomCollision && movingUp)) { verticalCollision = true }
         
+        let timeX = 0,
+            timeY = 0,
+            entryTime = 0
+    
         if (horizontalCollision && verticalCollision) {
-            let timeX = 0,
-                timeY = 0
             if (movingRight) {
                 timeX = (brickLeft - prevRight) / deltaX           
             } else if (movingLeft) {
@@ -56,33 +58,72 @@ class Game {
                 timeY = (brickBottom - prevTop) / deltaY
             }
 
-            if (timeX - timeY >= 0.00001) {
+            if (timeX - timeY >= cc.COLLISION_DELTA) {
                 verticalCollision = false
-            } else if (timeY - timeX >= 0.00001) {
+            } else if (timeY - timeX >= cc.COLLISION_DELTA) {
                 horizontalCollision = false
             }
         }
+        if (!horizontalCollision && !verticalCollision) {
+            return null
+        }
+        entryTime = Math.max(timeX, timeY)
+        
+        return{
+            brick,
+            horizontalCollision,
+            verticalCollision,
+            deltaX,
+            deltaY,
+            entryTime
+        } 
+    }
+
+    bounceOffBrick(collision) {
+        /*
+            JS object destructuring - unpack 4 properties from collision object
+             into standalone local variables with same names
+            Instead of repeatedly writing collision.horizontalCollision or
+             collision.deltaX in bounceOffBrick method, this line extracts
+             them so can use them directly as short variable names
+        */
+        const { horizontalCollision, verticalCollision, deltaX, deltaY } = collision
 
         if (horizontalCollision) {
             this.ball.dirX = -Math.sign(deltaX)
             this.ball.sprite.vel.x = this.ball.dirX * cc.BALL_SPEED_X
         }
         if (verticalCollision) {
-            this.ball.dirY = -Math.sign(deltaY)
+            this.ball.dirY = -Math.sign(deltaY);
             this.ball.sprite.vel.y = this.ball.dirY * this.ball.getVerticalSpeed()
-        }        
+        }
         if (!horizontalCollision && !verticalCollision) {
             console.log("Ambiguous collision detected")
         }
     }
 
     processBrickCollisions() {
-        if (this.deleteBricks.length > 0) {
-            const brick = this.deleteBricks[0]
-            this.bounceOffBrick(brick)
-            brick.remove()
-            this.deleteBricks = []
+        if (this.deleteBricks.length === 0) return
+
+        let earliestCollision = null
+        // calc entry times for all contacted bricks
+        for (const brick of this.deleteBricks) {
+            const collisionData = this.analyzeBrickCollision(brick)
+            if (collisionData) {
+                if (earliestCollision === null || collisionData.entryTime < earliestCollision.entryTime) {
+                    earliestCollision = collisionData
+                }
+            }
         }
+
+        if (earliestCollision) {
+            if (this.deleteBricks.length > 1) {
+                console.log("Multiple brick contacts:", this.deleteBricks.length, "Winner:", earliestCollision)
+            }
+            this.bounceOffBrick(earliestCollision)
+            earliestCollision.brick.remove()
+        }
+        this.deleteBricks = []
     }
 
     update() {

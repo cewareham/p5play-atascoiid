@@ -33,6 +33,7 @@ const cc = {
     PHYSICS_SUBSTEPS : 4,
     // Enable precise collision detection, see game.js update() method
     PRECISION_COLLISION : true,
+    COLLISION_DELTA     : 0.00001,
 
     sprites: {
         //"mariowalk1" : { "path" : "assets/mario walk 1.png"},
