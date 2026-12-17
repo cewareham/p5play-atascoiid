@@ -5,7 +5,7 @@ class Game {
         this.ball = new Ball(this.bat)
         this.deleteBricks = []  // array to store bricks that need to be deleted
 
-        this.ball.sprite.overlaps(this.bricks.bricks, (ball, brick) => {
+        this.ball.sprite.overlapping(this.bricks.bricks, (ball, brick) => {
             this.deleteBricks.push(brick)  // add brick to delete array
         })
     }
@@ -33,6 +33,19 @@ class Game {
         const brickRightCollision = prevLeft >= brickRight
         const brickTopCollision = prevBottom <= brickTop
         const brickBottomCollision = prevTop >= brickBottom
+
+        // *** BEGIN DIAGNOSTIC LOGGING CALCS ***
+        const ballLeft = this.ball.sprite.x - this.ball.sprite.w / 2
+        const ballRight = this.ball.sprite.x + this.ball.sprite.w / 2
+        const ballTop = this.ball.sprite.y - this.ball.sprite.h / 2
+        const ballBottom = this.ball.sprite.y + this.ball.sprite.h / 2
+
+        const geometricOverlap =
+            ballRight > brickLeft &&
+            ballLeft < brickRight &&
+            ballBottom > brickTop &&
+            ballTop < brickBottom
+        // *** END DIAGNOSTIC LOGGING CALCS ***
 
         let horizontalCollision = false
         let verticalCollision = false
@@ -80,7 +93,32 @@ class Game {
             entryTime < -cc.COLLISION_DELTA ||
             entryTime > 1 + cc.COLLISION_DELTA) {
 
-            console.log("Invalid entry time:", entryTime)
+            if (geometricOverlap) {
+                console.log("Rejected collision:", JSON.stringify({
+                    prevX: this.ball.prevX,
+                    prevY: this.ball.prevY,
+
+                    ballX: this.ball.sprite.x,
+                    ballY: this.ball.sprite.y,
+
+                    prevLeft,
+                    prevRight,
+                    prevTop,
+                    prevBottom,
+
+                    brickLeft,
+                    brickRight,
+                    brickTop,
+                    brickBottom,
+
+                    deltaX,
+                    deltaY,
+
+                    geometricOverlap
+                }))
+            }
+
+            console.log("Invalid entry time:", JSON.stringify(entryTime))
             return null
         }
 
@@ -121,6 +159,7 @@ class Game {
         // calc entry times for all contacted bricks
         for (const brick of this.deleteBricks) {
             const collisionData = this.analyzeBrickCollision(brick)
+
             if (collisionData) {
                 if (earliestCollision === null || collisionData.entryTime < earliestCollision.entryTime - cc.COLLISION_DELTA) {
                     earliestCollision = collisionData
@@ -129,9 +168,6 @@ class Game {
         }
 
         if (earliestCollision) {
-            if (this.deleteBricks.length > 1) {
-                console.log("Multiple brick contacts:", this.deleteBricks.length, "Winner:", earliestCollision)
-            }
             this.bounceOffBrick(earliestCollision)
             earliestCollision.brick.remove()
         } else {

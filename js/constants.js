@@ -30,7 +30,7 @@ const cc = {
     
     debug            : false,
     FPS              : 60,
-    PHYSICS_SUBSTEPS : 4,
+    PHYSICS_SUBSTEPS : 8,
     // Enable precise collision detection, see game.js update() method
     PRECISION_COLLISION : true,
     COLLISION_DELTA     : 0.00001,
