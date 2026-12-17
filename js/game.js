@@ -84,6 +84,9 @@ class Game {
         }
 
         if (!horizontalCollision && !verticalCollision) {
+            if (geometricOverlap) {
+                console.warn("Geometric overlap without valid collision direction")
+            }
             return null
         }
 
@@ -169,9 +172,7 @@ class Game {
 
         if (earliestCollision) {
             this.bounceOffBrick(earliestCollision)
-            earliestCollision.brick.remove()
-        } else {
-            console.log("Ambiguous collision detected")
+            earliestCollision.brick.remove()       
         }
 
         this.deleteBricks = []
