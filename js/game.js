@@ -45,30 +45,45 @@ class Game {
         let timeX = 0,
             timeY = 0,
             entryTime = 0
-    
-        if (horizontalCollision && verticalCollision) {
+
+        if (horizontalCollision) {
             if (movingRight) {
-                timeX = (brickLeft - prevRight) / deltaX           
+                timeX = (brickLeft - prevRight) / deltaX
             } else if (movingLeft) {
                 timeX = (brickRight - prevLeft) / deltaX
             }
+        }
+
+        if (verticalCollision) {
             if (movingDown) {
                 timeY = (brickTop - prevBottom) / deltaY
             } else if (movingUp) {
                 timeY = (brickBottom - prevTop) / deltaY
             }
-
+        }
+    
+        if (horizontalCollision && verticalCollision) {
             if (timeX - timeY >= cc.COLLISION_DELTA) {
                 verticalCollision = false
             } else if (timeY - timeX >= cc.COLLISION_DELTA) {
                 horizontalCollision = false
             }
         }
+
         if (!horizontalCollision && !verticalCollision) {
             return null
         }
+
         entryTime = Math.max(timeX, timeY)
-        
+
+        if (!Number.isFinite(entryTime) ||
+            entryTime < -cc.COLLISION_DELTA ||
+            entryTime > 1 + cc.COLLISION_DELTA) {
+
+            console.log("Invalid entry time:", entryTime)
+            return null
+        }
+
         return{
             brick,
             horizontalCollision,
@@ -97,9 +112,6 @@ class Game {
             this.ball.dirY = -Math.sign(deltaY);
             this.ball.sprite.vel.y = this.ball.dirY * this.ball.getVerticalSpeed()
         }
-        if (!horizontalCollision && !verticalCollision) {
-            console.log("Ambiguous collision detected")
-        }
     }
 
     processBrickCollisions() {
@@ -110,7 +122,7 @@ class Game {
         for (const brick of this.deleteBricks) {
             const collisionData = this.analyzeBrickCollision(brick)
             if (collisionData) {
-                if (earliestCollision === null || collisionData.entryTime < earliestCollision.entryTime) {
+                if (earliestCollision === null || collisionData.entryTime < earliestCollision.entryTime - cc.COLLISION_DELTA) {
                     earliestCollision = collisionData
                 }
             }
@@ -122,7 +134,10 @@ class Game {
             }
             this.bounceOffBrick(earliestCollision)
             earliestCollision.brick.remove()
+        } else {
+            console.log("Ambiguous collision detected")
         }
+
         this.deleteBricks = []
     }
 
