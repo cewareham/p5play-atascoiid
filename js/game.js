@@ -186,6 +186,7 @@ class Game {
             this.bounceOffBrick(earliestCollision)
             // clear corresponding brick memory in Atari representation
             this.bricks.clearBrickMemory(earliestCollision.brick.row, earliestCollision.brick.col)
+            this.bricks.countNonzeroBytes()
             earliestCollision.brick.remove()       
         }
 
