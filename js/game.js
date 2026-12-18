@@ -4,6 +4,7 @@ class Game {
         this.bat = new Bat()
         this.ball = new Ball(this.bat)
         this.deleteBricks = []  // array to store bricks that need to be deleted
+        this.gameOver = false
 
         this.ball.sprite.overlapping(this.bricks.bricks, (ball, brick) => {
             this.deleteBricks.push(brick)  // add brick to delete array
@@ -183,6 +184,8 @@ class Game {
 
         if (earliestCollision) {
             this.bounceOffBrick(earliestCollision)
+            // clear corresponding brick memory in Atari representation
+            this.bricks.clearBrickMemory(earliestCollision.brick.row, earliestCollision.brick.col)
             earliestCollision.brick.remove()       
         }
 
@@ -192,6 +195,7 @@ class Game {
     update() {
         this.bat.update()
         this.ball.update()
+        this.bricks.update()
 
         const subSteps = cc.PRECISION_COLLISION ? cc.PHYSICS_SUBSTEPS : 1
         // cc.PRECISION_COLLISION=true -> use multiple sub-steps for more accurate collision detection
