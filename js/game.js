@@ -92,12 +92,19 @@ class Game {
 
         entryTime = Math.max(timeX, timeY)
 
-        if (!Number.isFinite(entryTime) ||
-            entryTime < -cc.COLLISION_DELTA ||
-            entryTime > 1 + cc.COLLISION_DELTA) {
+        if (!Number.isFinite(entryTime)) {
+            console.warn("Invalid numerical entry time:", entryTime)
+            return null
+        }
 
+        if (entryTime < -cc.COLLISION_DELTA ) {
+            console.warn("Unexpected negative entry time:", entryTime)
+            return null
+        }
+
+        if (entryTime > 1 + cc.COLLISION_DELTA) {
             if (geometricOverlap) {
-                console.log("Rejected collision:", JSON.stringify({
+                console.warn("Unexpected geometric penetration:", JSON.stringify({
                     prevX: this.ball.prevX,
                     prevY: this.ball.prevY,
 
@@ -120,8 +127,6 @@ class Game {
                     geometricOverlap
                 }))
             }
-
-            console.log("Invalid entry time:", JSON.stringify(entryTime))
             return null
         }
 
