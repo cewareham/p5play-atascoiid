@@ -144,12 +144,18 @@ class Game {
              them so can use them directly as short variable names
         */
         const { horizontalCollision, verticalCollision, deltaX, deltaY } = collision
+        let reverseX = horizontalCollision,
+            reverseY = verticalCollision
 
-        if (horizontalCollision) {
+        if (cc.ATARI_REBOUND && verticalCollision && cc.ATARI_REVERSE_X_ON_Y) {
+            reverseX = !reverseX
+        }
+
+        if (reverseX) {
             this.ball.dirX = -Math.sign(deltaX)
             this.ball.sprite.vel.x = this.ball.dirX * cc.BALL_SPEED_X
         }
-        if (verticalCollision) {
+        if (reverseY) {
             this.ball.dirY = -Math.sign(deltaY);
             this.ball.sprite.vel.y = this.ball.dirY * this.ball.getVerticalSpeed()
         }

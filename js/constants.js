@@ -34,6 +34,9 @@ const cc = {
     // Enable precise collision detection, see game.js update() method
     PRECISION_COLLISION : true,
     COLLISION_DELTA     : 0.00001,
+    // Atari rebound settings
+    ATARI_REBOUND : true,
+    ATARI_REVERSE_X_ON_Y : true,
 
     sprites: {
         //"mariowalk1" : { "path" : "assets/mario walk 1.png"},
