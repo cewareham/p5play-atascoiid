@@ -5,14 +5,42 @@ class Game {
         this.ball = new Ball(this.bat)
         this.deleteBricks = []  // array to store bricks that need to be deleted
         this.score = 0
+        this.highScore = 0
 
         this.ball.sprite.overlapping(this.bricks.bricks, (ball, brick) => {
             this.deleteBricks.push(brick)  // add brick to delete array
         })
     }
 
+    formatScore(score) {
+        return score.toString().padStart(cc.HUD_SCORE_DIGITS, '0')
+    }
+
     incrementScore() {
         this.score++
+    }
+
+    drawHUD() {
+        push()
+        fill(cc.HUD_COLOR)
+        noStroke()
+        textFont(cc.HUD_FONT)
+        // Draw title
+        textSize(cc.HUD_TITLE_SIZE)
+        textAlign(CENTER, CENTER)
+        text(cc.GAME_TITLE, width / 2, cc.HUD_TITLE_Y)
+        // draw score
+        textSize(cc.HUD_SCORE_SIZE)
+        textAlign(LEFT, CENTER)
+        text(`SCORE: ${this.formatScore(this.score)}`, cc.HUD_MARGIN, cc.HUD_SCORE_Y)
+        // draw high score
+        textAlign(RIGHT, CENTER)
+        text(`HIGH: ${this.formatScore(this.highScore)}`, width - cc.HUD_MARGIN, cc.HUD_SCORE_Y)
+        // draw HUD separator line
+        stroke('gray')
+        line(cc.HUD_MARGIN, cc.HUD_SCORE_Y - cc.SEPARATOR_DIST,
+            width-cc.HUD_MARGIN, cc.HUD_SCORE_Y - cc.SEPARATOR_DIST)
+        pop()
     }
 
     analyzeBrickCollision(brick) {
@@ -184,7 +212,7 @@ class Game {
             this.bounceOffBrick(earliestCollision)
             earliestCollision.brick.remove()
             this.incrementScore()
-            console.log("Score:", this.score, "->Score+remaining bricks:", this.score + this.bricks.bricks.length)
+            if (cc.debug) console.log("->Score+remaining bricks:", this.score + this.bricks.bricks.length)
         }
 
         this.deleteBricks = []
@@ -211,5 +239,6 @@ class Game {
 
     draw() {
         background('black')
+        this.drawHUD()
     }
 }
