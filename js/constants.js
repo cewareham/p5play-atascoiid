@@ -34,38 +34,6 @@ const cc = {
     // Enable precise collision detection, see game.js update() method
     PRECISION_COLLISION : true,
     COLLISION_DELTA     : 0.00001,
-    // Atari rebound settings
-    ATARI_REBOUND : true,
-    ATARI_REVERSE_X_ON_Y : true,
-    // atascoiid atari original memory constants
-    ATARI_ROW_BYTES: 40,
-
-    ATARI_TILE_OFFSETS: [
-        0,  3,  5,  8,
-        10, 13, 15, 18,
-        20, 23, 25, 28,
-        30, 33, 35, 38,
-        40
-    ],
-
-    ATARI_TILE_DATA: [
-        0x0f, 0xff, 0xf0,
-        0xee, 0xee,
-        0x0d, 0xdd, 0xd0,
-        0xcc, 0xcc,
-        0x0b, 0xbb, 0xb0,
-        0xaa, 0xaa,
-        0x09, 0x99, 0x90,
-        0x88, 0x88,
-        0x08, 0x88, 0x80,
-        0x77, 0x77,
-        0x06, 0x66, 0x60,
-        0x55, 0x55,
-        0x04, 0x44, 0x40,
-        0x33, 0x33,
-        0x02, 0x22, 0x20,
-        0x11, 0x11
-    ],
 
     sprites: {
         //"mariowalk1" : { "path" : "assets/mario walk 1.png"},

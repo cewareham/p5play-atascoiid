@@ -4,11 +4,15 @@ class Game {
         this.bat = new Bat()
         this.ball = new Ball(this.bat)
         this.deleteBricks = []  // array to store bricks that need to be deleted
-        this.gameOver = false
+        this.score = 0
 
         this.ball.sprite.overlapping(this.bricks.bricks, (ball, brick) => {
             this.deleteBricks.push(brick)  // add brick to delete array
         })
+    }
+
+    incrementScore() {
+        this.score++
     }
 
     analyzeBrickCollision(brick) {
@@ -150,19 +154,13 @@ class Game {
              them so can use them directly as short variable names
         */
         const { horizontalCollision, verticalCollision, deltaX, deltaY } = collision
-        let reverseX = horizontalCollision,
-            reverseY = verticalCollision
 
-        if (cc.ATARI_REBOUND && verticalCollision && cc.ATARI_REVERSE_X_ON_Y) {
-            reverseX = !reverseX
-        }
-
-        if (reverseX) {
+        if (horizontalCollision) {
             this.ball.dirX = -Math.sign(deltaX)
             this.ball.sprite.vel.x = this.ball.dirX * cc.BALL_SPEED_X
         }
-        if (reverseY) {
-            this.ball.dirY = -Math.sign(deltaY);
+        if (verticalCollision) {
+            this.ball.dirY = -Math.sign(deltaY)
             this.ball.sprite.vel.y = this.ball.dirY * this.ball.getVerticalSpeed()
         }
     }
@@ -184,10 +182,9 @@ class Game {
 
         if (earliestCollision) {
             this.bounceOffBrick(earliestCollision)
-            // clear corresponding brick memory in Atari representation
-            this.bricks.clearBrickMemory(earliestCollision.brick.row, earliestCollision.brick.col)
-            this.bricks.countNonzeroBytes()
-            earliestCollision.brick.remove()       
+            earliestCollision.brick.remove()
+            this.incrementScore()
+            console.log("Score:", this.score, "->Score+remaining bricks:", this.score + this.bricks.bricks.length)
         }
 
         this.deleteBricks = []
@@ -196,7 +193,6 @@ class Game {
     update() {
         this.bat.update()
         this.ball.update()
-        this.bricks.update()
 
         const subSteps = cc.PRECISION_COLLISION ? cc.PHYSICS_SUBSTEPS : 1
         // cc.PRECISION_COLLISION=true -> use multiple sub-steps for more accurate collision detection
@@ -214,6 +210,6 @@ class Game {
     }
 
     draw() {
-        background('black');
+        background('black')
     }
 }
