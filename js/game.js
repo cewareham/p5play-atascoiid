@@ -18,6 +18,9 @@ class Game {
 
     incrementScore() {
         this.score++
+        if (this.score > this.highScore) {
+            this.highScore = this.score
+        }
     }
 
     drawHUD() {

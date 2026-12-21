@@ -28,7 +28,8 @@ const cc = {
     // Vertical speed multiplier when booster is active
     BALL_BOOST_MULTIPLIER : 2,
     // HUD configuration
-    GAME_TITLE: "1K ATASCOIID / F. HOLST",
+    //GAME_TITLE: "1K ATASCOIID / F. HOLST",
+    GAME_TITLE: "JavaScript ATASCOIID",
     HUD_FONT: "monospace",
     HUD_COLOR: "#ffffff",
     HUD_TITLE_SIZE: 20,
