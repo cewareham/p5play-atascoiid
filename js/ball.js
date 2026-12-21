@@ -115,14 +115,4 @@ class Ball {
         // return vertical speed with multiplier applied
         return cc.BALL_SPEED_Y * multiplier
     }
-
-    update = () => {
-        if (!this.active) {     // not active->attached to bat
-            // detect space key here so can't repeatedly launch ball
-            if (kb.presses("space")) this.launch()
-            else this.attachToBat()
-        } else {
-            this.move()
-        }
-    }
 }

@@ -39,6 +39,13 @@ const cc = {
     HUD_MARGIN: 20,
     HUD_SCORE_DIGITS: 5,
     SEPARATOR_DIST : 20,
+    // Game states
+    GAME_STATES: {
+        READY: "ready",
+        PLAYING: "playing",
+        GAME_OVER: "gameOver",
+        LEVEL_COMPLETE: "levelComplete"
+    },
 
     debug            : false,
     FPS              : 60,

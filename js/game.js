@@ -6,10 +6,17 @@ class Game {
         this.deleteBricks = []  // array to store bricks that need to be deleted
         this.score = 0
         this.highScore = 0
+        this.state = cc.GAME_STATES.READY
 
         this.ball.sprite.overlapping(this.bricks.bricks, (ball, brick) => {
             this.deleteBricks.push(brick)  // add brick to delete array
         })
+    }
+
+    setState(newState) {
+        if (newState == this.state) return
+        if (cc.debug) console.log(`Game state: ${this.state} -> ${newState}`)
+        this.state = newState
     }
 
     formatScore(score) {
@@ -215,7 +222,7 @@ class Game {
             this.bounceOffBrick(earliestCollision)
             earliestCollision.brick.remove()
             this.incrementScore()
-            if (cc.debug) console.log("->Score+remaining bricks:", this.score + this.bricks.bricks.length)
+            //if (cc.debug) console.log("->Score+remaining bricks:", this.score + this.bricks.bricks.length)
         }
 
         this.deleteBricks = []
@@ -223,7 +230,32 @@ class Game {
 
     update() {
         this.bat.update()
-        this.ball.update()
+        //this.ball.update()
+        switch (this.state) {
+            case cc.GAME_STATES.READY:
+                if (kb.presses("space")) {
+                    this.ball.launch()
+                    this.setState(cc.GAME_STATES.PLAYING)
+                } else {
+                    this.ball.attachToBat()
+                }
+                break
+
+            case cc.GAME_STATES.PLAYING:
+                this.ball.move()
+                if (!this.ball.active) {
+                    this.setState(cc.GAME_STATES.READY)
+                }
+                break
+
+            case cc.GAME_STATES.GAME_OVER:
+                // Handle game over state
+                break
+
+            case cc.GAME_STATES.LEVEL_COMPLETE:
+                // Handle level complete state
+                break
+        }
 
         const subSteps = cc.PRECISION_COLLISION ? cc.PHYSICS_SUBSTEPS : 1
         // cc.PRECISION_COLLISION=true -> use multiple sub-steps for more accurate collision detection
