@@ -15,6 +15,19 @@ class Game {
         })
     }
 
+    startNewGame() {
+        this.deleteBricks = []
+        this.score = 0
+        this.bricks.resetLevel(cc.level1)
+
+        if (cc.debug) {
+            console.log("Brick count:", this.bricks.bricks.length)
+        }
+
+        this.ball.reset()
+        this.setState(cc.GAME_STATES.READY)
+    }
+
     setState(newState) {
         if (newState === this.state) return
         if (cc.debug) console.log(`Game state: ${this.state} -> ${newState}`)
@@ -255,7 +268,9 @@ class Game {
                 break
 
             case cc.GAME_STATES.GAME_OVER:
-                // Handle game over state
+                if (kb.presses("space")) {
+                     this.startNewGame()
+                }
                 break
 
             case cc.GAME_STATES.LEVEL_COMPLETE:

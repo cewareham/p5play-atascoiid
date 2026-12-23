@@ -11,7 +11,7 @@ class Ball {
         this.sprite.strokeWeight = 0
         this.sprite.collider = 'none'
 
-        this.active = false     // false->attached to bat, true->ball moves
+        this.active = false     // true when ball is in active play
         this.dirX = 1           // initial x dir, 1->right, -1->left
         this.dirY = -1          // initial y dir, -1->up, 1->down
         // wall boundaries

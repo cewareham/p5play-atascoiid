@@ -11,6 +11,15 @@ class Bricks {
         this.createLevel(cc.level1)
     }
 
+    clearLevel() {
+        this.bricks.removeAll()
+    }
+
+    resetLevel(levelData) {
+        this.clearLevel()
+        this.createLevel(levelData)
+    }
+
     createLevel(levelData) {
         for (let row = 0; row < cc.ROWS; row++) {         // loop thru each row
             for (let col = 0; col < cc.COLS; col++) {     // loop thru each column
