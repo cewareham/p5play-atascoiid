@@ -32,14 +32,20 @@ class Ball {
         this.sprite.vel.y = 0
     }
 
-    reset() {
-        this.sprite.collider = 'none'
+    deactivate() {
         this.active = false
+        this.sprite.collider = 'none'
         this.sprite.vel.x = 0
         this.sprite.vel.y = 0
+        this.sprite.visible = false
+    }
+
+    reset() {
+        this.deactivate()
         this.dirX = 1
         this.dirY = -1
         this.attachToBat()
+        this.sprite.visible = true
     }
 
     launch() {
@@ -68,7 +74,7 @@ class Ball {
             nextY = this.minY
             this.dirY *= -1
         } else if (nextY >= this.maxY && this.dirY === 1) {
-            this.reset()
+            this.deactivate()
         }
         return { nextX, nextY }
     }
@@ -98,7 +104,7 @@ class Ball {
         let nextY = this.sprite.y + desiredVelY
         const pos = this.checkBounds(nextX, nextY)
 
-        // If ball was reset exit immediately
+        // If ball was deactivated exit immediately
         if (!this.active) return
 
         // otherwise assign allowed velocities

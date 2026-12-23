@@ -9,12 +9,14 @@ class Game {
         this.state = cc.GAME_STATES.READY
 
         this.ball.sprite.overlapping(this.bricks.bricks, (ball, brick) => {
-            this.deleteBricks.push(brick)  // add brick to delete array
+            if (this.state === cc.GAME_STATES.PLAYING && this.ball.active) {
+                this.deleteBricks.push(brick)  // add brick to delete array
+            }
         })
     }
 
     setState(newState) {
-        if (newState == this.state) return
+        if (newState === this.state) return
         if (cc.debug) console.log(`Game state: ${this.state} -> ${newState}`)
         this.state = newState
     }
@@ -204,6 +206,10 @@ class Game {
     }
 
     processBrickCollisions() {
+        if (this.state !== cc.GAME_STATES.PLAYING || !this.ball.active) {
+            this.deleteBricks = []
+            return
+        }
         if (this.deleteBricks.length === 0) return
 
         let earliestCollision = null
@@ -230,7 +236,7 @@ class Game {
 
     update() {
         this.bat.update()
-        //this.ball.update()
+ 
         switch (this.state) {
             case cc.GAME_STATES.READY:
                 if (kb.presses("space")) {
@@ -244,7 +250,7 @@ class Game {
             case cc.GAME_STATES.PLAYING:
                 this.ball.move()
                 if (!this.ball.active) {
-                    this.setState(cc.GAME_STATES.READY)
+                    this.setState(cc.GAME_STATES.GAME_OVER)
                 }
                 break
 

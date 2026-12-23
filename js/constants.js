@@ -1,6 +1,8 @@
 const cc = {
     CANVAS_WIDTH  : 640,    // canvas dimensions
     CANVAS_HEIGHT : 480,
+    debug            : true,
+    FPS              : 60,
     // BRICK CONSTANTS
     ROWS : 8,               // number of brick positions in level
     COLS : 16,   
@@ -47,8 +49,6 @@ const cc = {
         LEVEL_COMPLETE: "levelComplete"
     },
 
-    debug            : false,
-    FPS              : 60,
     PHYSICS_SUBSTEPS : 8,
     // Enable precise collision detection, see game.js update() method
     PRECISION_COLLISION : true,
