@@ -1,7 +1,7 @@
 const cc = {
     CANVAS_WIDTH  : 640,    // canvas dimensions
     CANVAS_HEIGHT : 480,
-    debug            : true,
+    debug            : false,
     FPS              : 60,
     // BRICK CONSTANTS
     ROWS : 8,               // number of brick positions in level

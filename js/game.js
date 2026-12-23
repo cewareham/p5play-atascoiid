@@ -6,6 +6,7 @@ class Game {
         this.deleteBricks = []  // array to store bricks that need to be deleted
         this.score = 0
         this.highScore = 0
+        this.level = 1
         this.state = cc.GAME_STATES.READY
 
         this.ball.sprite.overlapping(this.bricks.bricks, (ball, brick) => {
@@ -15,6 +16,23 @@ class Game {
         })
     }
 
+    prepareLevel(levelData) {
+        this.deleteBricks = []
+        this.bricks.resetLevel(levelData)
+
+        if (cc.debug) {
+            console.log(
+                "Level:", this.level,
+                "Bricks:", this.bricks.bricks.length,
+                "Score:", this.score,
+                "High:", this.highScore
+            )
+        }
+        
+        this.ball.reset()
+        this.setState(cc.GAME_STATES.READY)
+    }
+
     checkLevelComplete() {
         if (this.bricks.bricks.length === 0) {
             this.ball.deactivate()
@@ -22,17 +40,15 @@ class Game {
         }
     }
 
+    startNextLevel() {
+        this.level++
+        this.prepareLevel(cc.level1)
+    }
+
     startNewGame() {
-        this.deleteBricks = []
         this.score = 0
-        this.bricks.resetLevel(cc.level1)
-
-        if (cc.debug) {
-            console.log("Brick count:", this.bricks.bricks.length)
-        }
-
-        this.ball.reset()
-        this.setState(cc.GAME_STATES.READY)
+        this.level = 1
+        this.prepareLevel(cc.level1)
     }
 
     setState(newState) {
@@ -277,12 +293,14 @@ class Game {
 
             case cc.GAME_STATES.GAME_OVER:
                 if (kb.presses("space")) {
-                     this.startNewGame()
+                    this.startNewGame()
                 }
                 break
 
             case cc.GAME_STATES.LEVEL_COMPLETE:
-                // Wait for next level (Step 11E)
+                if (kb.presses("space")) {
+                    this.startNextLevel()
+                }
                 break
         }
 
