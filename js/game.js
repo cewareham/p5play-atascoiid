@@ -15,6 +15,13 @@ class Game {
         })
     }
 
+    checkLevelComplete() {
+        if (this.bricks.bricks.length === 0) {
+            this.ball.deactivate()
+            this.setState(cc.GAME_STATES.LEVEL_COMPLETE)
+        }
+    }
+
     startNewGame() {
         this.deleteBricks = []
         this.score = 0
@@ -241,6 +248,7 @@ class Game {
             this.bounceOffBrick(earliestCollision)
             earliestCollision.brick.remove()
             this.incrementScore()
+            this.checkLevelComplete()
             //if (cc.debug) console.log("->Score+remaining bricks:", this.score + this.bricks.bricks.length)
         }
 
@@ -274,7 +282,7 @@ class Game {
                 break
 
             case cc.GAME_STATES.LEVEL_COMPLETE:
-                // Handle level complete state
+                // Wait for next level (Step 11E)
                 break
         }
 
